@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เว็บไซต์ฝึกโจทย์คณิตศาสตร์ (แบบรูปภาพ)</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    padding: 30px;
+    color: #333;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 700px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+select, button {
+    padding: 10px 15px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #4e73df;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2e59d9;
+}
+
+img {
+    max-width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+#solutionImage {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📘 ฝึกโจทย์คณิตศาสตร์ (แบบรูปภาพ)</h1>
+
+    <label>เลือกระดับความยาก:</label><br>
+    <select id="difficulty" onchange="generateQuestion()">
+        <option value="">-- เลือกระดับ --</option>
+        <option value="easy">ง่าย</option>
+        <option value="medium">ปานกลาง</option>
+        <option value="hard">ยาก</option>
+    </select>
+
+    <div>
+        <img id="questionImage" src="" alt="">
+    </div>
+
+    <button onclick="showSolution()">เฉลย</button>
+    <button onclick="generateQuestion()">สุ่มใหม่</button>
+
+    <div>
+        <img id="solutionImage" src="" alt="">
+    </div>
+</div>
+
+<script>
+
+// 📌 รายชื่อรูปโจทย์แต่ละระดับ
+const questions = {
+    easy: [
+        {
+            question: "images/easy1.png",
+            solution: "images/easy1_solution.png"
+        },
+        {
+            question: "images/easy2.png",
+            solution: "images/easy2_solution.png"
+        }
+    ],
+    medium: [
+        {
+            question: "images/medium1.png",
+            solution: "images/medium1_solution.png"
+        }
+    ],
+    hard: [
+        {
+            question: "images/hard1.png",
+            solution: "images/hard1_solution.png"
+        }
+    ]
+};
+
+let currentQuestion = null;
+
+function generateQuestion() {
+    const difficulty = document.getElementById("difficulty").value;
+
+    if (!difficulty) return;
+
+    const levelQuestions = questions[difficulty];
+
+    const randomIndex = Math.floor(Math.random() * levelQuestions.length);
+    currentQuestion = levelQuestions[randomIndex];
+
+    document.getElementById("questionImage").src = currentQuestion.question;
+    document.getElementById("solutionImage").style.display = "none";
+}
+
+function showSolution() {
+    if (currentQuestion) {
+        document.getElementById("solutionImage").src = currentQuestion.solution;
+        document.getElementById("solutionImage").style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>
